@@ -242,13 +242,15 @@ Show the distribution of price.
 
 ![Preview-1](preview/Screenshot%202026-12-02%20104559.png)
 
-![Preview-2](preview\Screenshot%202026-12-02%20104616.png)
+![Preview-2](preview/Screenshot%202026-12-02%20104616.png)
 
-![Preview-3](preview\Screenshot%202026-12-02%20104635.png)
+![Preview-3](preview/Screenshot%202026-12-02%20104635.png)
 
-![Preview-4](preview\Screenshot%202026-12-02%20104656.png)
+![Preview-4](preview/Screenshot%202026-12-02%20104656.png)
 
-![Preview-5](preview\Screenshot%202026-12-02%20104709.png)
+![Preview-5](preview/Screenshot%202026-12-02%20104709.png)
+
+
 ## 👨‍💻 Author
 
 **Siyad S**
