@@ -3,6 +3,8 @@ pandas
 numpy
 matplotlib
 seaborn
+scikit-learn 
+scipy
 duckdb
 langchain
 langchain-openai
@@ -11,3 +13,4 @@ langgraph
 langsmith
 ydata-profiling==4.18.4
 setuptools<82
+

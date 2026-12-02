@@ -1,273 +1,122 @@
 # Autonomous AI Data Analyst
 
-An **AI-powered autonomous data analysis application** that allows users to upload a CSV dataset and ask questions in natural language.
+An AI-powered data analysis application that allows users to upload CSV datasets and ask questions using natural language.
 
-The system uses **LLMs, LangChain, LangGraph, DuckDB, Pandas, and Matplotlib** to analyze data, generate SQL queries, perform Python-based analysis, and create visualizations dynamically.
+Built with **Python, LangChain, LangGraph, DuckDB, Pandas, and Streamlit**, the application uses specialized AI agents to perform data analysis, generate visualizations, discover insights, and explain results.
 
-## 🎯 Project Goal
+## 🚀 Features
 
-The goal of this project is to build an AI Data Analyst that can:
+- CSV dataset upload and preview.
+- Natural-language data analysis.
+- Automatic SQL query generation using LLMs.
+- SQL execution using DuckDB.
+- Python-based analysis using Pandas.
+- Dynamic data visualization using Matplotlib.
+- Exploratory Data Analysis (EDA).
+- Automated EDA report generation.
+- Data quality analysis.
+- AI-generated explanations and insights.
+- Out-of-scope question detection.
+- Safety mechanisms and execution guardrails.
+- Improved Streamlit user interface.
 
-- Understand natural-language questions about a dataset
-- Decide which analysis approach is appropriate
-- Generate and execute SQL queries
-- Perform Python/Pandas-based analysis
-- Dynamically create visualizations
-- Return understandable results to the user
+## 🤖 Multi-Agent Architecture
+
+The application uses **LangGraph** to orchestrate specialized AI agents.
+
+| Agent | Responsibility |
+|---|---|
+| Planner Agent | Understands questions and routes tasks to appropriate agents. |
+| SQL Agent | Generates and executes SQL queries using DuckDB. |
+| Python Agent | Performs statistical and analytical operations using Pandas. |
+| Visualization Agent | Generates charts using Matplotlib. |
+| EDA Agent | Performs exploratory data analysis and discovers insights. |
+| Data Quality Analyzer | Identifies missing values, duplicates, and data quality issues. |
+| Explanation Agent | Converts analytical results into understandable explanations. |
+| Out-of-Scope Agent | Identifies unsupported or unrelated questions. |
 
 ## 🏗️ Architecture
 
 ```text
-                    CSV Dataset
-                         ↓
-                  Data Profiler
-                         ↓
-                   User Question
-                         ↓
-                  Planner Agent
-                         ↓
-                LangGraph Workflow
-                         ↓
-          ┌──────────────┼──────────────┐
-          ↓              ↓              ↓
-      SQL Agent      Python Agent   Visualization Agent
-          ↓              ↓              ↓
-       DuckDB          Pandas        Matplotlib
-          ↓              ↓              ↓
-          └──────────────┼──────────────┘
-                         ↓
-                   Final Result
-                         ↓
-                     Streamlit
+                 CSV Dataset
+                      |
+                      v
+                 Data Profiler
+                      |
+                      v
+             Data Quality Analyzer
+                      |
+                      v
+                User Question
+                      |
+                      v
+                Planner Agent
+                      |
+                      v
+              Out-of-Scope Check
+                      |
+                      v
+              LangGraph Workflow
+                      |
+       +--------------+--------------+
+       |         |         |         |
+       v         v         v         v
+      SQL      Python     Viz       EDA
+     Agent     Agent     Agent     Agent
+       |         |         |         |
+       v         v         v         v
+    DuckDB    Pandas  Matplotlib  EDA Tools
+       |         |         |         |
+       +---------+---------+---------+
+                      |
+                      v
+              Explanation Agent
+                      |
+                      v
+                Final Response
+                      |
+                      v
+                  Streamlit
 ```
 
-# 📌 Versions
-
-## V1 – Basic Data Analysis
-
-Initial version focused on uploading and understanding a dataset.
-
-### Features
-
-- CSV file upload
-- Dataset preview
-- Row and column count
-- Dataset schema
-- Data types
-- Missing-value information
-- Duplicate-row detection
-- Basic data profiling
-
-### Technologies
-
-- Python
-- Pandas
-- Streamlit
-
----
-
-## V2 – Natural Language → SQL Analysis
-
-V2 introduced LLM-based SQL generation and DuckDB.
-
-### Workflow
-
-```text
-User Question
-      ↓
-     LLM
-      ↓
-Generate SQL
-      ↓
-DuckDB
-      ↓
-Query Result
-      ↓
-Streamlit
-```
-
-### Example
-
-User:
-
-> What is the average price?
-
-The LLM generates:
-
-```sql
-SELECT AVG(price) FROM data;
-```
-
-DuckDB executes the query and returns the result.
-
-### Features
-
-- Natural-language questions
-- LLM-generated SQL
-- DuckDB SQL execution
-- CSV querying using DuckDB
-- SQL error handling
-
-### Technologies
-
-- OpenRouter
-- LLM
-- DuckDB
-- Pandas
-- Streamlit
-
----
-
-# V3 – Autonomous Multi-Agent Data Analyst
-
-V3 introduces an **agentic architecture using LangGraph**.
-
-Instead of using one LLM for every task, specialized agents handle different types of analysis.
-
-### Agents
-
-#### 🧠 Planner Agent
-
-Determines what type of analysis is required and routes the request to the appropriate agent.
-
-#### 🗄️ SQL Agent
-
-Handles questions that are suitable for SQL and uses DuckDB to query the dataset.
-
-#### 🐍 Python Agent
-
-Handles analytical operations using predefined Python/Pandas tools.
-
-Examples:
-
-- Mean
-- Median
-- Standard deviation
-- Correlation
-- Outlier detection
-- Missing-value analysis
-- Statistical analysis
-
-#### 📊 Visualization Agent
-
-Selects appropriate visualization tools and generates charts using Matplotlib.
-
-Examples:
-
-- Histogram
-- Boxplot
-- Scatter plot
-- Bar chart
-- Line chart
-
-## 🔄 V3 Workflow
-
-```text
-                    User Question
-                         ↓
-                  Input Validation
-                         ↓
-                  Planner Agent
-                         ↓
-                    LangGraph
-                         ↓
-              ┌──────────┼──────────┐
-              ↓          ↓          ↓
-          SQL Agent  Python Agent  Viz Agent
-              ↓          ↓          ↓
-           DuckDB     Pandas     Matplotlib
-              ↓          ↓          ↓
-              └──────────┼──────────┘
-                         ↓
-                  Result Validation
-                         ↓
-                    Final Answer
-                         ↓
-                     Streamlit
-```
-
-# 🛠️ Tech Stack
+## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming |
 | Pandas | Data processing and analysis |
-| DuckDB | SQL queries on CSV/DataFrame data |
+| DuckDB | SQL execution |
 | LangChain | LLM and tool integration |
-| LangGraph | Agent orchestration and workflow |
+| LangGraph | Agent orchestration |
 | OpenRouter | LLM API |
 | Matplotlib | Data visualization |
 | Streamlit | Web interface |
-| Git/GitHub | Version control |
+| YData Profiling | Automated EDA |
+| Git & GitHub | Version control |
 
-# 📂 Project Structure
+## ⚙️ Installation
 
-```text
-Autonomous-Data-Analyst/
-│
-├── agents/
-│   ├── planner_agent.py
-│   ├── sql_agent.py
-│   ├── python_agent.py
-│   └── visualize_agent.py
-│
-├── analyzer/
-│   └── data_profiler.py
-│
-├── tools/
-│   ├── sql_tool.py
-│   ├── python_tools.py
-│   └── visualization_tools.py
-│
-├── prompts/
-│   ├── planner_prompt.py
-│   ├── sql_prompt.py
-│   ├── python_prompt.py
-│   └── visualize_prompt.py
-│
-├── graph/
-│   ├── state.py
-│   ├── router.py
-│   └── workflow.py
-│
-├── llm/
-│   └── model.py
-│
-├── tests/
-│
-├── app.py
-├── requirements.txt
-└── README.md
-```
-
-# ⚙️ Installation
-
-Clone the repository:
+**1. Clone the repository**
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Siyad19/Autonomous-Data-Analyst.git
 cd Autonomous-Data-Analyst
 ```
 
-Create a virtual environment:
+**2. Create and activate a virtual environment**
 
 ```bash
 python -m venv venv
-```
-
-Activate it on Windows:
-
-```bash
 venv\Scripts\activate
 ```
 
-Install dependencies:
+**3. Install dependencies**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-# 🔑 Environment Variables
+**4. Configure API key**
 
 Create a `.env` file:
 
@@ -275,28 +124,77 @@ Create a `.env` file:
 OPENROUTER_API_KEY=your_api_key_here
 ```
 
-The application uses OpenRouter to access the LLM.
-
-**Do not commit your `.env` file to GitHub.**
-
-Add it to `.gitignore`:
-
-```text
-.env
-venv/
-__pycache__/
-.pytest_cache/
-```
-
-# ▶️ Run the Application
-
-Start Streamlit:
+**5. Run the application**
 
 ```bash
 streamlit run app.py
 ```
 
-Then upload a CSV file and ask questions such as:
+## 📂 Project Structure
+
+```text
+Autonomous-Data-Analyst/
+│
+├── agents/
+│   ├── data_quality_analyzer.py
+│   ├── eda_agent.py
+│   ├── explanation_agent.py
+│   ├── out_of_scope_agent.py
+│   ├── planner_agent.py
+│   ├── python_agent.py
+│   ├── sql_agent.py
+│   └── visualize_agent.py
+│
+├── analyzer/
+│   ├── data_profiler.py
+│   └── data_quality.py
+│
+├── data/
+│   └── duckdb_manager.py
+│
+├── graph/
+│   ├── router.py
+│   ├── state.py
+│   └── workflow.py
+│
+├── guardrails/
+│   ├── input_guardrails.py
+│   ├── output_guardrails.py
+│   └── tool_guardrails.py
+│
+├── llm/
+│   └── model.py
+│
+├── preview/
+│
+├── prompts/
+│   ├── eda_prompt.py
+│   ├── explanation_prompt.py
+│   ├── planner_prompt.py
+│   ├── python_prompt.py
+│   ├── quality_prompt.py
+│   ├── sql_prompt.py
+│   └── visualize_prompt.py
+│
+├── report/
+│   └── eda_report.py
+│
+├── tools/
+│   ├── eda_tools.py
+│   ├── python_tools.py
+│   ├── sql_tool.py
+│   └── visualize_tool.py
+│
+├── tests/
+│
+├── app.py
+├── requirements.txt
+├── .env
+├── .gitignore
+└── README.md
+```
+
+## 💬 Example Questions
 
 ```text
 What is the average price?
@@ -307,45 +205,54 @@ Which city has the highest average price?
 ```
 
 ```text
-What is the correlation between price and sqft_living?
+Show the correlation between price and sqft_living.
 ```
 
 ```text
-Show me the distribution of price.
+Analyze this dataset and identify important insights.
 ```
 
 ```text
-Show outliers in price.
+Check the quality of this dataset.
 ```
 
-# 🎯 Current Status
+```text
+Show the distribution of price.
+```
 
-| Version | Status |
-|---|---|
-| V1 – Data Profiling | ✅ Completed |
-| V2 – SQL + DuckDB | ✅ Completed |
-| V3 – Multi-Agent System | 🚧 In Progress / Finalizing |
-| V4 – Advanced Autonomous Analysis | 🔜 Planned |
+## 📌 Development Versions
 
-# 🔮 Future Improvements – V4
+| Version | Features | Status |
+|---|---|---|
+| V1 | Basic Data Profiling | ✅ Completed |
+| V2 | Natural Language to SQL | ✅ Completed |
+| V3 | Multi-Agent Architecture | ✅ Completed |
+| V4 | Advanced Agents, Automated EDA, Safety & Guardrails | ✅ Completed |
 
-Possible future features:
+## 🔮 Future Improvements
 
-- Automatic insight discovery
-- Multi-step autonomous analysis
-- Automatic dashboard generation
-- Conversation memory
-- Follow-up questions
-- Anomaly detection
-- Automated EDA
-- Downloadable analysis reports
-- Advanced visualization
-- Agent evaluation and monitoring
-- LangSmith integration
-- Improved caching and performance
+- Automatic dashboard generation.
+- Conversation memory and follow-up questions.
+- Advanced anomaly detection.
+- LangSmith integration.
+- Agent evaluation and monitoring.
+- Support for Excel and JSON datasets.
 
+## 🖥️ Application Preview
 
+![Preview-1](preview/Screenshot%202026-12-02%20104559.png)
+
+![Preview-2](preview\Screenshot%202026-12-02%20104616.png)
+
+![Preview-3](preview\Screenshot%202026-12-02%20104635.png)
+
+![Preview-4](preview\Screenshot%202026-12-02%20104656.png)
+
+![Preview-5](preview\Screenshot%202026-12-02%20104709.png)
+## 👨‍💻 Author
 
 **Siyad S**
 
-Built as a portfolio project to explore **LLMs, AI Agents, LangChain, LangGraph, data analysis, and autonomous AI systems**.
+[GitHub Profile](https://github.com/Siyad19)
+
+Built as a portfolio project to explore **Agentic AI, Multi-Agent Systems, LLMs, LangChain, LangGraph, and autonomous data analysis**.

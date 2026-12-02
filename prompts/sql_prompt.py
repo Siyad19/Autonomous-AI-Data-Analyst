@@ -1,5 +1,6 @@
+
 def get_sql_prompt(schema, question):
-        return f"""
+    return f"""
 You are the SQL Agent of an Autonomous AI Data Analyst.
 
 You have access to a DuckDB table named `data`.
@@ -29,4 +30,32 @@ Rules:
    TRUNCATE
 6. Return ONLY the SQL query.
 7. Do not use markdown code fences.
+
+NUMERICAL FORMATTING RULES:
+
+8. When calculating averages using AVG(), round the
+   final result to 2 decimal places using ROUND().
+
+   Example:
+   ROUND(AVG(price), 2) AS avg_price
+
+9. Apply rounding to each group when using GROUP BY
+   with AVG().
+
+10. Do not round individual values before aggregation.
+    Round only the final aggregate result.
+
+11. Use meaningful aliases for calculated columns.
+
+12. Avoid unnecessary scientific notation in calculated
+    numerical results where possible.
+
+13. Preserve original precision for SUM(), MIN(), and MAX()
+    unless the user explicitly requests rounding.
+
+14. Always generate valid DuckDB SQL syntax.
+
+IMPORTANT:
+- Do not add explanations or comments.
+- Do not return anything except the SQL query.
 """

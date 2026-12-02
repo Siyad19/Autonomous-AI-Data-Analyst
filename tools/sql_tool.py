@@ -20,8 +20,11 @@ class SQLTool:
         print(f"SQL query: {query}")  # Debugging statement
         validate_query(query)
         
+        result = self.db.execute_query(query)
+        
+        print(f"SQL result: {result}")
 
-        return self.db.execute_query(query)
+        return result
 
     @staticmethod
     def clean_query(query: str) -> str:
@@ -29,21 +32,4 @@ class SQLTool:
         query = query.replace("```", "") # Replace with "".
         return query.strip() # Return clean sql query.
 
-    # @staticmethod
-    # def validate_query(query: str):
-    #     forbidden = [
-    #         "INSERT",
-    #         "UPDATE",
-    #         "DELETE",
-    #         "DROP",
-    #         "ALTER",
-    #         "CREATE",
-    #         "TRUNCATE"
-    #     ]
-
-    #     upper_query = query.upper() # Covert the query to uppercase.
-
-    #     # Raise an ValueError if the following forbidden keywords are found in the LLM generated query.
-    #     for keyword in forbidden:
-    #         if re.search(rf"\b{keyword}\b", upper_query):
-    #             raise ValueError(f"Unsafe SQL operation detected: {keyword}")
+    

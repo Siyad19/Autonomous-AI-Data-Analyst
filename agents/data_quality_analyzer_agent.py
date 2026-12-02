@@ -1,9 +1,9 @@
 from prompts.quality_prompt import get_quality_prompt
-from llm.model import get_llm
+from llm.model import get_explanation_llm
 
 def data_quality_analyzer_agent(quality_report):
     # LLM 
-    llm = get_llm()
+    llm = get_explanation_llm()
 
     # Prompt for data quality analyzer agent
     prompt = get_quality_prompt(

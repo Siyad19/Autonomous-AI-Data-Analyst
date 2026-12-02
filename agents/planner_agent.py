@@ -1,43 +1,71 @@
+
 from graph.state import AnalystState
 from prompts.planner_prompt import get_planner_prompt
-from llm.model import get_llm
+from llm.model import get_planner_llm
+import re
 
 def planner_agent(state: AnalystState):
 
     question = state["question"]
     schema = state["schema"]
 
-    # LLM 
-    llm = get_llm()
+    llm = get_planner_llm()
 
-    # Prompt for planner agent
-    prompt = get_planner_prompt(
-        question,
-        schema
-    )
+    prompt = get_planner_prompt(question, schema)
 
-    # Get response
     response = llm.invoke(prompt)
 
-    # Fetch task type with uppercase format
-    task_type = response.content.strip().upper()
+    content = response.content
 
-    # Clean possible formatting
-    task_type = task_type.replace(
-         "`",
-        ""
-    ).strip()
+    if not content:
+        raise ValueError("Planner returned an empty response")
 
-    # Verify task type before passing
-    if task_type not in [
+    # Handle structured responses
+    if isinstance(content, list):
+        content = " ".join(
+            item["text"]
+            for item in content
+            if isinstance(item, dict)
+            and item.get("type") == "text"
+        )
+
+    content = str(content).strip().upper()
+
+    print("RAW PLANNER RESPONSE:", repr(content))
+
+    # Remove markdown formatting
+    content = content.replace("```TEXT", "")
+    content = content.replace("```", "")
+    content = content.replace("`", "").strip()
+
+    # Extract valid task type
+    match = re.search(
+        r"\b(SQL|PYTHON|VISUALIZATION|EDA|OUT_OF_SCOPE)\b",
+        content
+    )
+
+    if not match:
+        raise ValueError(
+            f"Invalid planner response: {repr(content)}"
+        )
+
+    task_type = match.group(1)
+
+    allowed_tasks = [
         "SQL",
         "PYTHON",
-        "VISUALIZATION"
-    ]:
+        "VISUALIZATION",
+        "EDA",
+        "OUT_OF_SCOPE"
+    ]
+
+    if task_type not in allowed_tasks:
         raise ValueError(
             f"Invalid planner response: {task_type}"
         )
-    
-    return{
+
+    print("SELECTED TASK:", task_type)
+
+    return {
         "task_type": task_type
     }

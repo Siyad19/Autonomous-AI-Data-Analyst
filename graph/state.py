@@ -10,3 +10,4 @@ class AnalystState(TypedDict, total=False):
     result: str
     chart: Any
     explanation: str
+    final_answer: str 

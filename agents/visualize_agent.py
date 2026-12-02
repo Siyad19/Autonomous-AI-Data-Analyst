@@ -1,5 +1,5 @@
 from graph.state import AnalystState
-from llm.model import get_llm
+from llm.model import get_task_llm
 from prompts.visualize_prompt import get_visualize_prompt
 from tools.visualize_tool import create_visualize_tools
 from langgraph.prebuilt import ToolNode
@@ -10,7 +10,7 @@ def visualize_agent(state: AnalystState):
     schema = state['schema']
     df = state['df']
 
-    llm = get_llm()
+    llm = get_task_llm()
 
     prompt = get_visualize_prompt(
         schema,

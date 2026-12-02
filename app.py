@@ -563,13 +563,18 @@ Current user question:
                     result = final_state
 
                     # Extract AI response
-                    answer = str(
-                        result.get(
-                            "explanation",
-                            "No explanation found."
-                        )
+                    answer = (
+                        result.get("final_answer")
+                        or result.get("explanation")
+                        or "No response generated."
                     )
 
+                    answer = str(answer)
+
+                    print("Generated response:", repr(answer))
+                    
+                    print("Generated response:", repr(answer))
+                    
                     # Output guardrail
                     is_valid, safe_answer = validate_output(
                         answer

@@ -1,5 +1,5 @@
 from graph.state import AnalystState
-from llm.model import get_llm
+from llm.model import get_task_llm
 from prompts.sql_prompt import get_sql_prompt
 from tools.sql_tool import SQLTool
 
@@ -8,7 +8,7 @@ def sql_agent(state: AnalystState):
     question = state['question']
     schema = state['schema']
 
-    llm = get_llm()
+    llm = get_task_llm()
 
     prompt = get_sql_prompt(
         question,
